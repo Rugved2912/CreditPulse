@@ -1,0 +1,22 @@
+{
+  "numeric_features": [
+    "income",
+    "property_value",
+    "Upfront_charges",
+    "LTV",
+    "dtir1",
+    "Credit_Score",
+    "Interest_rate_spread",
+    "rate_of_interest",
+    "loan_amount"
+  ],
+  "categorical_features": [
+    "Neg_ammortization",
+    "Region",
+    "occupancy_type",
+    "Credit_Worthiness",
+    "loan_purpose",
+    "business_or_commercial"
+  ],
+  "target": "Status"
+}
