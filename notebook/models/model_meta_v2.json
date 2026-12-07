@@ -1,0 +1,144 @@
+{
+  "raw_numeric": [
+    "income",
+    "property_value",
+    "LTV",
+    "dtir1",
+    "Credit_Score",
+    "loan_amount"
+  ],
+  "categorical": [
+    "Neg_ammortization",
+    "Region",
+    "occupancy_type",
+    "Credit_Worthiness",
+    "loan_purpose",
+    "business_or_commercial"
+  ],
+  "stats": {
+    "income": {
+      "min": 0.0,
+      "p01": 1200.0,
+      "median": 5760.0,
+      "p99": 25560.0,
+      "max": 578580.0
+    },
+    "property_value": {
+      "min": 18000.0,
+      "p01": 88000.0,
+      "median": 418000.0,
+      "p99": 1808000.0,
+      "max": 12008000.0
+    },
+    "LTV": {
+      "min": 0.967478198,
+      "p01": 19.6379772865,
+      "median": 75.12254902,
+      "p99": 102.672956,
+      "max": 149.4897959
+    },
+    "dtir1": {
+      "min": 5.0,
+      "p01": 8.0,
+      "median": 39.0,
+      "p99": 60.0,
+      "max": 61.0
+    },
+    "Credit_Score": {
+      "min": 500.0,
+      "p01": 504.0,
+      "median": 699.0,
+      "p99": 896.0,
+      "max": 900.0
+    },
+    "loan_amount": {
+      "min": 16500.0,
+      "p01": 66500.0,
+      "median": 296500.0,
+      "p99": 836500.0,
+      "max": 3006500.0
+    }
+  },
+  "categories": {
+    "Neg_ammortization": [
+      "neg_amm",
+      "not_neg"
+    ],
+    "Region": [
+      "North",
+      "North-East",
+      "central",
+      "south"
+    ],
+    "occupancy_type": [
+      "ir",
+      "pr",
+      "sr"
+    ],
+    "Credit_Worthiness": [
+      "l1",
+      "l2"
+    ],
+    "loan_purpose": [
+      "Unknown",
+      "p1",
+      "p2",
+      "p3",
+      "p4"
+    ],
+    "business_or_commercial": [
+      "b/c",
+      "nob/c"
+    ]
+  },
+  "metrics": {
+    "roc_auc": 0.7814955126322878,
+    "pr_auc": 0.553242895758718,
+    "precision": 0.3006259027443428,
+    "recall": 0.7255403207064839,
+    "f2": 0.5656411928832844
+  },
+  "importance": {
+    "dtir1": 0.1993,
+    "LTV": 0.1535,
+    "loan_to_income": 0.1181,
+    "loan_purpose": 0.0671,
+    "occupancy_type": 0.0602,
+    "Neg_ammortization": 0.0586,
+    "business_or_commercial": 0.0438,
+    "Credit_Worthiness": 0.0324,
+    "income": 0.0301,
+    "loan_amount": 0.0119
+  },
+  "cv_results": [
+    {
+      "Model": "Logistic Regression",
+      "ROC-AUC": 0.6836,
+      "ROC std": 0.0045,
+      "PR-AUC": 0.3406,
+      "PR std": 0.0054
+    },
+    {
+      "Model": "Decision Tree",
+      "ROC-AUC": 0.7349,
+      "ROC std": 0.0049,
+      "PR-AUC": 0.4708,
+      "PR std": 0.0071
+    },
+    {
+      "Model": "Random Forest",
+      "ROC-AUC": 0.7739,
+      "ROC std": 0.0019,
+      "PR-AUC": 0.5152,
+      "PR std": 0.0078
+    },
+    {
+      "Model": "Gradient Boosting",
+      "ROC-AUC": 0.7796,
+      "ROC std": 0.0031,
+      "PR-AUC": 0.5452,
+      "PR std": 0.0044
+    }
+  ],
+  "default_rate": 0.16113399745337428
+}
