@@ -6,6 +6,6 @@ seaborn
 matplotlib
 streamlit==1.66.0
 pandas==2.3.3
-numpy==2.3.3
-scikit-learn==1.7.2
-joblib==1.5.2
+numpy==2.0.2
+scikit-learn==1.6.1
+joblib==1.5.3
