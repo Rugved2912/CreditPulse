@@ -2,7 +2,7 @@
 
 A machine-learning project that estimates how risky a loan application is and flags the ones that should be reviewed by a person. It includes a full training workflow (cleaning, EDA, model comparison, tuning) and a **Streamlit web app** for scoring a single applicant or a whole CSV file.
 
-> **Live demo:** _add your Streamlit link here after deployment_
+> **Live demo:** _loan-riskscreener.streamlit.app_
 
 > **Note:** This is a decision-support tool built for learning. It ranks applicants by relative risk. It is not meant to approve or reject real loans.
 
