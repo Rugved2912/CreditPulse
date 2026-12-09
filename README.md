@@ -1,12 +1,16 @@
 # 🏦 Loan Default Risk Screener
 
-A machine-learning project that estimates how risky a loan application is and flags the ones that should be reviewed by a person. It includes a full training workflow (cleaning, EDA, model comparison, tuning) and a **Streamlit web app** for scoring a single applicant or a whole CSV file.
+A machine-learning project that estimates how risky a loan application is and flags the ones that should be reviewed by a person. It includes a full training workflow (EDA, model comparison, tuning) and a **Streamlit web app** for scoring a single applicant or a whole CSV file.
 
-> **Live demo:** _loan-riskscreener.streamlit.app_
+> **🔗 Live demo:** [loan-riskscreener.streamlit.app](https://loan-riskscreener.streamlit.app)
 
 > **Note:** This is a decision-support tool built for learning. It ranks applicants by relative risk. It is not meant to approve or reject real loans.
 
 ---
+
+## Why this project
+
+Lenders review large numbers of applications, and every default is costly. The hard part is deciding which applications deserve a closer human look. This project ranks applicants by risk so that reviewers can spend their time where it matters most, while a person still makes the final decision.
 
 ## Results
 
@@ -34,9 +38,9 @@ Four models were compared with 5-fold cross-validation on the training data. The
 
 PR-AUC was the main metric because only 16% of loans default; ROC-AUC alone can look good on imbalanced data. The selected model was then tuned with randomised search and wrapped in a single scikit-learn `Pipeline` (imputation, scaling, one-hot encoding, model), so that cross-validation is free of leakage and the saved model accepts raw inputs.
 
-## The most important finding: data leakage
+## Avoiding data leakage
 
-Early models scored almost 100%, which was a warning sign rather than good news. Checking missing values and repeated filled-in values by loan outcome showed that three columns were effectively empty for defaulted loans and had been filled with a constant:
+A model should only use information a lender actually has **at application time**. Checking the raw data showed that three columns were almost entirely empty for defaulted loans and had been filled with a single constant, so their values would reveal the outcome:
 
 | Column | Share of rows holding the filled-in value (repaid / defaulted) |
 |---|---|
@@ -44,7 +48,7 @@ Early models scored almost 100%, which was a warning sign rather than good news.
 | `Interest_rate_spread` | 0.0% / 100.0% |
 | `Upfront_charges` | 2.8% / 99.3% |
 
-These values are only known after the lending outcome, so a model using them would be useless in practice. They were **removed**. The same check showed `LTV` and `dtir1` were *not* affected, so they were **kept** as legitimate predictors.
+These columns are only finalised after the lending decision, so a model using them would look impressive and be useless in practice. They were **excluded**. The same check showed `LTV` and `dtir1` were *not* affected, so they were **kept** as legitimate predictors.
 
 ## Features
 
@@ -58,29 +62,37 @@ Permutation importance shows the model relies mostly on `dtir1`, `LTV` and `loan
 ## Project structure
 
 ```
-├── app.py                      # Streamlit web app
-├── requirements.txt            # Pinned dependencies
-├── data/                       # Cleaned data and feature configuration
-├── models/
-│   ├── loan_model_v2.joblib    # Trained pipeline + decision threshold
-│   └── model_meta_v2.json      # Category values, ranges and metrics used by the app
-└── notebooks/                  # Data cleaning, EDA and model training
+├── README.md
+├── requirements.txt              # Pinned dependencies
+└── notebook/
+    ├── app.py                    # Streamlit web app
+    ├── 01_eda.ipynb              # Exploratory data analysis
+    ├── 02_model_training.ipynb   # Model comparison, tuning and export
+    ├── data/
+    │   ├── raw.csv               # Original dataset
+    │   ├── clean.parquet         # Cleaned data
+    │   └── features.json         # Feature configuration
+    └── models/
+        ├── loan_model_v2.joblib  # Trained pipeline + decision threshold
+        └── model_meta_v2.json    # Category values, ranges and metrics used by the app
 ```
 
-_Adjust the tree above to match your folder layout._
-
-## Run it locally
-
-```bash
-git clone https://github.com/YOUR-USERNAME/loan-default-risk-screener.git
-cd loan-default-risk-screener
-pip install -r requirements.txt
-streamlit run app.py
-```
-
-Then open the address printed in the terminal (usually `http://localhost:8501`).
+## Using the app
 
 The app has three tabs: score a **single applicant**, score a **CSV file** in bulk and download the results, and an **About the model** page with performance and feature importance.
+
+## Run it locally (optional)
+
+The app is already hosted at the link above. To run your own copy:
+
+```bash
+git clone https://github.com/Rugved2912/CreditPulse.git
+cd CreditPulse
+pip install -r requirements.txt
+streamlit run notebook/app.py
+```
+
+Use the package versions pinned in `requirements.txt`: the saved model must be loaded with the same scikit-learn version that trained it.
 
 ## Limitations
 
@@ -96,4 +108,4 @@ Python · pandas · scikit-learn · Streamlit · joblib
 
 ## Author
 
-**Rugved Deshwant**, Computer Engineering student. _Add your college name and a contact or LinkedIn link if you like._
+**Rugved Deshwant**, Computer Engineering student. Marathwada Mitramandal College of Engineering. 
